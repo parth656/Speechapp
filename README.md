@@ -16,7 +16,11 @@ A guided, browser-based voice-first speaking practice companion designed for Ind
 - **Progress dashboard:** saved sessions, minutes, words and practice days; export progress as JSON.
 - **Privacy-conscious prototype:** app audio is not stored by this code; session metrics stay in browser local storage.
 
-## Optional AI coach backend\n\nThe repository includes an optional FastAPI service in `server/` that calls a configured Hugging Face Inference Providers model. The browser sends transcript text only after the user presses **Ask optional AI coach**. Configure `window.SPEAKEASY_COACH_ENDPOINT` in `coach-config.js` to the deployed HTTPS `/coach` endpoint. Keep `HF_TOKEN` on the backend as a secret; never put it in browser code or Git. Provider access, quotas and pricing/free credits can change. Until the backend is deployed and configured, the app uses its local rule-based adaptive plan and makes no AI claim. See `server/README.md`.\n\n## Run locally
+## Optional AI coach backend
+
+The repository includes an optional FastAPI service in `server/` that calls a configured Hugging Face Inference Providers model. The browser sends transcript text only after the user presses **Ask optional AI coach**. Configure `window.SPEAKEASY_COACH_ENDPOINT` in `coach-config.js` to the deployed HTTPS `/coach` endpoint. Keep `HF_TOKEN` on the backend as a secret; never put it in browser code or Git. Provider access, quotas and pricing/free credits can change. Until the backend is deployed and configured, the app uses its local rule-based adaptive plan and makes no AI claim. See `server/README.md`.
+
+## Run locally
 
 No build step, backend, API key or package install is required. Serve the folder over localhost for microphone permissions:
 
@@ -25,6 +29,16 @@ python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. For the hosted version, use HTTPS.
+
+## Run with Docker (one command)
+
+Docker Compose builds the static frontend image and starts it on port 8080:
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8080. Stop it with Ctrl+C (or run `docker compose down` in another terminal). The container serves the core browser app only; the optional FastAPI AI coach is a separate service and is not started or required by this command.
 
 ## Tests
 
