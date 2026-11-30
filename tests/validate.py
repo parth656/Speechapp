@@ -20,12 +20,12 @@ page = Check(); page.feed(html)
 assert len(page.ids) == len(set(page.ids)), 'Duplicate IDs found'
 for asset in page.assets:
     assert (ROOT / asset).is_file(), f'Missing local asset: {asset}'
-required = ['mic','finish','review','typed-answer','transcript','feedback','language','goal','confidence','history-list','read-prompt','noise-help','noise-tips','export-history','next-steps','practice-days']
+required = ['mic','finish','review','typed-answer','transcript','feedback','language','goal','confidence','history-list','read-prompt','noise-help','noise-tips','export-history','next-steps','practice-days','coach-focus','coach-insight','coach-exercise','coach-target','coach-prompt']
 for item in required:
     assert item in page.ids, f'Missing UI element: {item}'
 for expected in ['SpeechRecognition','webkitSpeechRecognition','localStorage','onresult','onerror','replaceChildren','speechSynthesis','createObjectURL','network']:
     assert expected in js, f'Missing app behavior: {expected}'
-for expected in ['analyzeTranscript','FILLERS','tokenize','nextSteps','averageSentenceWords']:
+for expected in ['analyzeTranscript','FILLERS','tokenize','nextSteps','averageSentenceWords','createAdaptivePlan']:
     assert expected in core, f'Missing core behavior: {expected}'
 assert 'not a medical' in html.lower()
 assert 'Hinglish' in html
