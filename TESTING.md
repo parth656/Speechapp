@@ -1,10 +1,10 @@
 # Testing report and release checklist
 
-## Automated tests included
+## Automated coverage
 
-- Node.js built-in test runner for Unicode tokenization, empty input, filler matching, adjacent repeats, pace calculation, Hindi text and null input.
-- Python standard-library static validation for duplicate HTML IDs, referenced assets, required controls, browser recognition hooks, local history, language note and responsive CSS.
-- GitHub Actions runs syntax checks and both test suites on pushes and pull requests; Pages deployment workflow also gates deployment on tests.
+- Node.js tests: English/Devanagari tokenization, empty input, English and Hindi filler patterns, adjacent repeats, pace boundaries, sentence metrics and actionable suggestions.
+- Python static validation: duplicate IDs, local asset references, required controls, speech-recognition and typed fallback hooks, progress export, responsive CSS and reduced-motion support.
+- GitHub Actions runs JavaScript syntax checks and both automated test suites on pushes and pull requests. Deployment is gated by the same checks.
 
 ## Run locally
 
@@ -13,19 +13,21 @@ npm run check
 npm test
 ```
 
-## Manual checks required on the actual demo device
+## Manual checks on the target Android device
 
-- [ ] Open the HTTPS deployment in a supported current Chrome/Edge browser.
-- [ ] Grant microphone permission and record a 10–15 second English (India) answer.
+- [ ] Open the HTTPS site in current Chrome or Edge.
+- [ ] Grant microphone permission and record an English (India) answer.
 - [ ] Repeat in Hindi; note transcription errors honestly. Hinglish is best-effort.
-- [ ] Finish recording and confirm transcript remains visible.
-- [ ] Deny microphone permission and confirm typed fallback still works.
-- [ ] Try interview, everyday, clear-reading and free-talk prompts.
-- [ ] Submit typed and recognised text; inspect feedback and metrics.
-- [ ] Refresh and confirm local history persists; clear it and confirm it disappears.
-- [ ] Test speech reminder with browser speech synthesis enabled and disabled.
-- [ ] Test a narrow mobile viewport and keyboard navigation.
+- [ ] Hear a prompt and spoken reminder.
+- [ ] Finish a recording and confirm transcript remains visible and editable.
+- [ ] Deny microphone permission and confirm typed fallback works.
+- [ ] Trigger no-speech, no-microphone and offline/network errors where practical.
+- [ ] Try all four practice modes and each session goal.
+- [ ] Review feedback and save confidence reflection.
+- [ ] Refresh and confirm history persists; export JSON; clear history.
+- [ ] Test on a narrow mobile viewport and with keyboard navigation.
+- [ ] Check the deployed site in a private/incognito window.
 
-## Current test boundary
+## Honest test boundary
 
-Automated tests are not an end-to-end microphone/browser test. They cannot prove microphone permission, actual transcription, language accuracy, audio privacy behavior of the browser provider, or performance on every mobile device. Do not claim those checks passed until a person completes the manual checklist on the target device.
+Automated tests cannot prove physical microphone access, transcription accuracy, browser-provider audio handling, or usability on every device. Do not mark the manual checks complete until a person performs them on the actual demo device.
