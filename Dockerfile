@@ -1,4 +1,4 @@
-FROM nginx:1.27-alpine
+FROM nginx:stable-alpine
 
 # Serve only the static browser application. The optional FastAPI coach is
 # intentionally separate and is not required for the core app.
