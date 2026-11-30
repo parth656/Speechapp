@@ -138,6 +138,12 @@
     result.nextSteps.forEach(note => { const li = document.createElement("li"); li.textContent = note; $("next-steps").appendChild(li); });
     $("feedback-title").textContent = "Your practice reflection";
     $("confidence-result").textContent = `You rated your speaking confidence ${confidence}/5. This is your own reflection, not an AI score.`;
+    const plan = core.createAdaptivePlan(safeHistory(), item);
+    $("coach-focus").textContent = plan.focus;
+    $("coach-insight").textContent = plan.insight;
+    $("coach-exercise").textContent = plan.exercise;
+    $("coach-target").textContent = plan.target;
+    $("coach-prompt").textContent = plan.prompt;
     showNotice("Feedback uses transcript patterns only. Accent, confidence and speech disorders are not automatically judged.");
   }
   function exportHistory() {
