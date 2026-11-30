@@ -6,6 +6,13 @@ A low-friction, multilingual speaking-practice companion that helps people pract
 ## Problem
 Many people want to communicate more comfortably but may not have a safe, repeatable place to practise. Generic speech tools can feel judgemental, expensive or disconnected from local language realities.
 
+## Intended users
+- Students and early-career job seekers who want a low-pressure place to rehearse everyday conversations and interview answers.
+- People who prefer practising in Hindi or Indian English before using English in work or study settings.
+- Self-directed learners who want short, repeatable exercises and a simple record of their own practice.
+
+This prototype is not intended to replace speech-language professionals or to assess a medical speech condition.
+
 ## Proposed solution
 - Prompt-led speaking practice in English (India), Hindi and English (US), with best-effort Hinglish support dependent on the browser.
 - Voice input with editable transcript and typed fallback.
@@ -19,6 +26,20 @@ Many people want to communicate more comfortably but may not have a safe, repeat
 3. Adaptive loop: each completed session influences the next suggested exercise.
 4. Progressive deployment: no backend is needed for core practice; optional model service can be added separately.
 5. Privacy boundary is explicit: the app does not save raw audio; browser recognition may use its own provider; optional AI sends only submitted transcript text.
+
+## Dependencies
+- **Core web app:** modern browser with JavaScript; browser SpeechRecognition and speechSynthesis support are needed for voice input/output. Typed practice remains available if microphone recognition is unavailable.
+- **Static hosting:** GitHub Pages or any static web host over HTTPS for microphone permissions.
+- **Docker option:** Docker Engine with Docker Compose; Nginx serves the static frontend on port 8080.
+- **Optional AI coach only:** Python 3.10+, FastAPI, Uvicorn, HTTPX, a Hugging Face Inference Providers-compatible model and a server-side `HF_TOKEN`. This backend is not required for core practice and is not configured in the public frontend by default.
+- **No required paid service for core practice:** no application API key is required for the local rule-based coach; browser speech recognition is controlled by the browser/provider and may have its own data practices.
+
+## Launch plan
+1. **Prototype release:** publish the static app and Docker setup; keep the core experience usable without accounts or secrets.
+2. **Small usability pilot:** invite consenting adult testers across English (India), Hindi and Hinglish; test multiple phones/browsers and quiet/noisy environments; record task completion and transcription limitations without collecting unnecessary identifiers.
+3. **Improve from evidence:** fix accessibility, fallback and language issues based on observed failures; publish sample size, method and limitations rather than unsupported accuracy claims.
+4. **Optional AI service:** only after privacy review, configure the backend with a server-side token, HTTPS and strict CORS; keep the core app functional if the provider is unavailable.
+5. **Wider launch:** publish a privacy notice, support/contact route, transparent limitations and a versioned release; monitor failures and revise based on feedback.
 
 ## Architecture
 ```mermaid
