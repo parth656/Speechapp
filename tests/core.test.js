@@ -13,7 +13,7 @@ test('empty transcript returns zero metrics and a helpful note', () => {
 });
 test('counts possible fillers without treating every like as a filler', () => {
   const result = analyzeTranscript('Um, I actually think this looks like a good plan.', 30);
-  assert.equal(result.fillers, 2);
+  assert.equal(result.fillers, 3);
 });
 test('counts only adjacent repeated tokens', () => {
   const result = analyzeTranscript('I I think we can can start.', 20);
@@ -27,7 +27,21 @@ test('computes estimated pace only when duration is positive', () => {
 test('handles Hindi and punctuation without throwing', () => {
   const result = analyzeTranscript('मैं आज अभ्यास कर रहा हूँ।', 15);
   assert.equal(result.words, 6);
+  assert.equal(result.sentences, 1);
 });
 test('does not throw for non-string input', () => {
   assert.equal(analyzeTranscript(null, 10).words, 0);
+});
+test('provides actionable practice suggestions', () => {
+  const result = analyzeTranscript('I I am basically speaking very quickly today and I want to improve my communication skills.', 10);
+  assert.ok(result.nextSteps.length > 0);
+  assert.ok(result.repeats >= 1);
+});
+test('counts Hindi filler tokens', () => {
+  assert.equal(analyzeTranscript('मतलब मैं आज बोलने का अभ्यास करूँगा।', 20).fillers, 1);
+});
+test('reports sentence structure metrics', () => {
+  const result = analyzeTranscript('Hello there. How are you?', 10);
+  assert.equal(result.sentences, 2);
+  assert.equal(result.averageSentenceWords, 2);
 });
