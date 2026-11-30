@@ -1,0 +1,10 @@
+{
+  "name": "speakeasy-india",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A browser-based speaking practice companion for Indian English and Hindi speakers.",
+  "scripts": {
+    "test": "node --test tests/core.test.js && python3 tests/validate.py",
+    "check": "node --check app.js && node --check core.js"
+  }
+}
