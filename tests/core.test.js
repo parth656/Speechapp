@@ -43,5 +43,5 @@ test('counts Hindi filler tokens', () => {
 test('reports sentence structure metrics', () => {
   const result = analyzeTranscript('Hello there. How are you?', 10);
   assert.equal(result.sentences, 2);
-  assert.equal(result.averageSentenceWords, 2);
+  assert.equal(result.averageSentenceWords, 2.5);
 });
