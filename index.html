@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <meta name="description" content="A private, voice-first speaking practice companion for Indian English and Hindi speakers.">
+  <title>SpeakEasy India — Practice without pressure</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span> SpeakEasy <span class="india">India</span></a><span class="privacy">● Stored on this device</span></header>
+    <section class="hero"><div><p class="eyebrow">YOUR EVERYDAY SPEAKING SPACE</p><h1>Make room for<br><em>your voice.</em></h1><p class="sub">Practice conversations, interviews and clear speaking — at your pace, in your language.</p></div><div class="orb" aria-hidden="true">♫</div></section>
+    <section class="layout">
+      <div class="panel practice">
+        <div class="panel-head"><div><p class="eyebrow">STEP 1</p><h2>Choose a practice</h2></div><span class="status" id="app-status">READY</span></div>
+        <div class="modes" role="group" aria-label="Practice type">
+          <button class="mode active" data-mode="daily"><b>☀ Everyday</b><small>Daily conversations</small></button>
+          <button class="mode" data-mode="interview"><b>▤ Interview</b><small>Work and interviews</small></button>
+          <button class="mode" data-mode="clarity"><b>〰 Clear speech</b><small>Short reading prompts</small></button>
+          <button class="mode" data-mode="free"><b>✧ Free talk</b><small>Speak your mind</small></button>
+        </div>
+        <div class="prompt"><div class="prompt-head"><p class="eyebrow">STEP 2 · YOUR PROMPT</p><button id="next-prompt" class="text-btn">↻ New prompt</button></div><p id="prompt-text" class="prompt-text">Tell me about one small thing that made you happy recently.</p><p class="hint">Try 30–60 seconds. You can pause, restart or type instead.</p></div>
+        <div class="language-row"><label for="language">Speaking language</label><select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select><span class="hint">Hinglish recognition is best-effort.</span></div>
+        <div class="record-row"><button id="mic" class="mic" aria-label="Start recording">🎙</button><div class="record-copy"><b id="record-title">Tap the microphone to begin</b><p id="record-help">Your browser may ask for microphone permission.</p><span id="timer">00:00</span></div><button id="finish" class="secondary" disabled>Finish</button></div>
+        <p id="notice" class="notice" role="status">Use a quiet place if possible. You can type your response if voice input is unavailable.</p>
+        <div class="transcript-head"><b>Your response</b><span id="transcript-state">Waiting</span></div>
+        <div id="transcript" class="transcript" aria-live="polite">Your recognised words will appear here.</div>
+        <label class="sr-only" for="typed-answer">Type your response</label><textarea id="typed-answer" rows="3" placeholder="Or type your response here…"></textarea>
+        <div class="actions"><span class="hint">No audio recording is saved by this app.</span><button id="review" class="primary">Review my practice →</button></div>
+        <section id="feedback" class="feedback" hidden aria-live="polite"><p class="eyebrow">YOUR PRACTICE NOTES</p><h3 id="feedback-title">A little progress, every time.</h3><p id="feedback-text"></p><div class="metrics"><span><b id="word-count">0</b><small>Words</small></span><span><b id="filler-count">0</b><small>Possible fillers</small></span><span><b id="repeat-count">0</b><small>Immediate repeats</small></span><span><b id="pace">—</b><small>Est. words/min</small></span></div></section>
+      </div>
+      <aside class="side">
+        <div class="panel coach"><p class="eyebrow">A FRIENDLY REMINDER</p><h2>Progress, not perfection.</h2><p>Pauses are okay. Your accent is not a problem to fix. Focus on expressing one thought at a time.</p><button id="listen-tip" class="text-btn">▶ Listen to reminder</button></div>
+        <div class="panel history"><div class="panel-head"><h2>Your progress</h2><button id="clear-history" class="text-btn">Clear</button></div><div class="stats"><span><b id="sessions">0</b><small>Sessions</small></span><span><b id="minutes">0</b><small>Minutes</small></span><span><b id="total-words">0</b><small>Words</small></span></div><ol id="history-list" class="history-list"><li>No sessions yet. Your first one can be short.</li></ol></div>
+        <p class="disclaimer">SpeakEasy is a practice companion, not a medical, diagnostic or speech-therapy tool. Feedback is heuristic and may be inaccurate. For persistent speech concerns, consult a qualified speech-language professional.</p>
+      </aside>
+    </section>
+    <footer>Made for every voice in India · Practice kindly, at your own pace.</footer>
+  </main>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>
