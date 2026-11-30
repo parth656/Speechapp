@@ -2,7 +2,7 @@
   "use strict";
   const FILLERS = new Set(["um","umm","uh","uhh","erm","basically","actually","you know","मतलब","उम्","अ"]);
   function tokenize(text) {
-    return String(text || "").toLocaleLowerCase().match(/[\\p{L}\\p{M}\\p{N}]+(?:['’][\\p{L}\\p{M}]+)?/gu) || [];
+    return String(text || "").toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)?/gu) || [];
   }
   function analyzeTranscript(text, durationSeconds) {
     const source = String(text || "").trim(), tokens = tokenize(source);
@@ -43,7 +43,7 @@
     const avgConfidence = confidence.length ? confidence.reduce((a,b)=>a+b,0)/confidence.length : null;
     let focus="Build a steady speaking habit", insight=`You have ${valid.length} recent session(s). Keep practising and compare how each attempt feels.`, exercise="Repeat one prompt and add one clear example to support your main idea.", target="Complete one 60-second response", prompt="Describe a small challenge you handled recently.";
     if(avgFillers>=1){focus="Practise comfortable pauses";insight=`Possible filler words appeared in your recent transcripts (average ${avgFillers.toFixed(1)} per session). This is a text pattern, not a speech diagnosis.`;exercise="Say one thought, pause silently for a moment, then continue without forcing your pace.";target="Try one deliberate pause in your response";prompt="Explain how you would teach a simple skill to a friend.";}
-    else if(avgRepeats>=1){focus="Organise ideas into short groups";insight=`Adjacent repeated words appeared in recent transcripts (average ${avgRepeats.toFixed(1)} per session). Recognition errors can also cause repeats.`;exercise="Plan your answer in two short thought groups. Pause naturally between them.";target="Use two short thought groups";prompt="Tell me about a project and explain it in two steps.";}
+    else if(avgRepeats>=1){focus="Organise ideas into short groups";insight=`Adjacent repeated words appeared in recent transcripts (average ${avgRepeats.toFixed(1)} per session). Recognition errors can also cause repeats; this is not a speech diagnosis.`;exercise="Plan your answer in two short thought groups. Pause naturally between them.";target="Use two short thought groups";prompt="Tell me about a project and explain it in two steps.";}
     else if(avgPace!==null && avgPace>170){focus="Find a comfortable pace";insight=`Your recent estimated speaking pace averages ${Math.round(avgPace)} words/minute. Estimates depend on transcript and recording duration.`;exercise="Try a shorter sentence, then take a comfortable breath before the next idea.";target="Use natural sentence pauses";prompt="Describe your favourite place slowly and clearly.";}
     else if(avgConfidence!==null && avgConfidence<=2.5){focus="Build confidence gradually";insight="Your self-ratings suggest that short, familiar prompts may feel more manageable.";exercise="Start with one sentence about a familiar topic, then add one detail.";target="Speak for 30 seconds about a familiar topic";prompt="Describe your morning routine.";}
     return {focus,insight,exercise,target,prompt,sessions:valid.length,averagePace:avgPace===null?null:Math.round(avgPace)};
