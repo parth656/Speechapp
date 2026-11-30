@@ -18,3 +18,16 @@ jobs:
         run: npm run check
       - name: Run automated tests
         run: npm test
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+      - name: Build Docker image
+        run: docker build -t speakeasy-india:test .
+      - name: Smoke-test container
+        run: |
+          docker run -d --rm -p 127.0.0.1:8080:80 --name speakeasy-test speakeasy-india:test
+          for attempt in $(seq 1 10); do
+            if curl -fsS http://127.0.0.1:8080/ > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/ | grep -q "SpeakEasy India"
+          docker stop speakeasy-test
