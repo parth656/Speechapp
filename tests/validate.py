@@ -1,5 +1,5 @@
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path\nimport py_compile
 
 ROOT = Path(__file__).resolve().parents[1]
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -31,4 +31,4 @@ assert 'not a medical' in html.lower()
 assert 'Hinglish' in html\nassert 'coach-config.js' in html\nassert 'SPEAKEASY_COACH_ENDPOINT' in js\nassert 'fetch(endpoint' in js
 assert 'max-width' in css
 assert 'prefers-reduced-motion' in css
-print('Static validation passed: page wiring, unique IDs, assets, speech fallback, prompts, accessibility hooks, progress export and responsive styles.')
+py_compile.compile(str(ROOT / 'server' / 'app.py'), doraise=True)\nassert (ROOT / 'server' / 'requirements.txt').is_file()\nassert 'HF_TOKEN' in (ROOT / 'server' / 'app.py').read_text(encoding='utf-8')\nprint('Static validation passed: page wiring, unique IDs, assets, speech fallback, prompts, accessibility hooks, progress export and responsive styles.')
