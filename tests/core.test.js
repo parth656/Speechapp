@@ -45,3 +45,23 @@ test('reports sentence structure metrics', () => {
   assert.equal(result.sentences, 2);
   assert.equal(result.averageSentenceWords, 2.5);
 });
+test('adaptive plan starts with a baseline when history is empty', () => {
+  const plan = require('../core.js').createAdaptivePlan([]);
+  assert.equal(plan.focus, 'Build a baseline');
+});
+test('adaptive plan prioritises recurring possible fillers', () => {
+  const plan = require('../core.js').createAdaptivePlan([
+    { words: 30, fillers: 3, repeats: 0, pace: 120, confidence: 3 },
+    { words: 25, fillers: 2, repeats: 0, pace: 125, confidence: 3 }
+  ]);
+  assert.equal(plan.focus, 'Practise comfortable pauses');
+  assert.match(plan.exercise, /pause/i);
+});
+test('adaptive plan prioritises repeated transcript tokens', () => {
+  const plan = require('../core.js').createAdaptivePlan([{ words: 20, fillers: 0, repeats: 2, pace: 100, confidence: 3 }]);
+  assert.equal(plan.focus, 'Organise ideas into short groups');
+});
+test('adaptive plan avoids a medical diagnosis', () => {
+  const plan = require('../core.js').createAdaptivePlan([{ words: 20, fillers: 0, repeats: 2, pace: 100, confidence: 3 }]);
+  assert.match(plan.insight, /not a speech diagnosis/i);
+});
