@@ -1,0 +1,9 @@
+services:
+  speakeasy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: speakeasy-india:local
+    ports:
+      - "8080:80"
+    restart: unless-stopped
