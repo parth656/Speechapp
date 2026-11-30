@@ -20,13 +20,15 @@ page = Check(); page.feed(html)
 assert len(page.ids) == len(set(page.ids)), 'Duplicate IDs found'
 for asset in page.assets:
     assert (ROOT / asset).is_file(), f'Missing local asset: {asset}'
-for required in ['mic', 'finish', 'review', 'typed-answer', 'transcript', 'feedback', 'language', 'history-list']:
-    assert required in page.ids, f'Missing UI element: {required}'
-for expected in ['SpeechRecognition', 'webkitSpeechRecognition', 'localStorage', 'onresult', 'onerror', 'replaceChildren']:
+required = ['mic','finish','review','typed-answer','transcript','feedback','language','goal','confidence','history-list','read-prompt','noise-help','noise-tips','export-history','next-steps','practice-days']
+for item in required:
+    assert item in page.ids, f'Missing UI element: {item}'
+for expected in ['SpeechRecognition','webkitSpeechRecognition','localStorage','onresult','onerror','replaceChildren','speechSynthesis','createObjectURL','network']:
     assert expected in js, f'Missing app behavior: {expected}'
-for expected in ['analyzeTranscript', 'FILLERS', 'tokenize']:
+for expected in ['analyzeTranscript','FILLERS','tokenize','nextSteps','averageSentenceWords']:
     assert expected in core, f'Missing core behavior: {expected}'
 assert 'not a medical' in html.lower()
-assert 'max-width' in css
 assert 'Hinglish' in html
-print('Static validation passed: HTML IDs/assets, core UI hooks, fallback, history, language and responsive CSS.')
+assert 'max-width' in css
+assert 'prefers-reduced-motion' in css
+print('Static validation passed: page wiring, unique IDs, assets, speech fallback, prompts, accessibility hooks, progress export and responsive styles.')
