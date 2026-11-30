@@ -146,6 +146,23 @@
     $("coach-prompt").textContent = plan.prompt;
     showNotice("Feedback uses transcript patterns only. Accent, confidence and speech disorders are not automatically judged.");
   }
+  async function requestAiCoach() {
+    const endpoint = window.SPEAKEASY_COACH_ENDPOINT || "";
+    const answer = ($("typed-answer").value || transcript).trim();
+    if (!answer) { $("ai-coach-result").textContent = "Complete a practice response first."; return; }
+    if (!endpoint) { $("ai-coach-result").textContent = "Optional AI service is not configured. Your personalised rule-based plan works without sending your transcript anywhere."; return; }
+    const button = $("ask-ai-coach");
+    button.disabled = true; button.textContent = "Asking coach…";
+    $("ai-coach-result").textContent = "Sending only the transcript text you chose to review to your configured coach service…";
+    try {
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript: answer, language: $("language").selectedOptions[0].textContent, metrics: core.analyzeTranscript(answer, elapsed) }) });
+      if (!response.ok) { const problem = await response.json().catch(() => ({})); throw new Error(problem.detail || `Coach service returned HTTP ${response.status}`); }
+      const data = await response.json();
+      $("ai-coach-result").textContent = `AI suggestion — ${data.feedback} Exercise: ${data.exercise} Reminder: ${data.reminder}`;
+    } catch (error) { $("ai-coach-result").textContent = `AI coach unavailable: ${error.message}. Your local adaptive plan remains available.`; }
+    finally { button.disabled = false; button.textContent = "Ask optional AI coach"; }
+  }
   function exportHistory() {
     const data = safeHistory();
     if (!data.length) { showNotice("Complete a practice session before exporting your progress."); return; }
@@ -161,7 +178,7 @@
   $("read-prompt").addEventListener("click", () => speak($("prompt-text").textContent));
   $("mic").addEventListener("click", startRecording);
   $("finish").addEventListener("click", () => stopRecording(true));
-  $("review").addEventListener("click", review);
+  $("review").addEventListener("click", review);\n  $("ask-ai-coach").addEventListener("click", requestAiCoach);
   $("listen-tip").addEventListener("click", () => speak("Pauses are okay. Your accent is part of your identity. Focus on expressing one thought at a time."));
   $("noise-help").addEventListener("click", () => {
     $("noise-tips").hidden = !$("noise-tips").hidden;
