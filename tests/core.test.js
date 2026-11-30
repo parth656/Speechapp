@@ -13,7 +13,7 @@ test('empty transcript returns zero metrics and a helpful note', () => {
 });
 test('counts possible fillers without treating every like as a filler', () => {
   const result = analyzeTranscript('Um, I actually think this looks like a good plan.', 30);
-  assert.equal(result.fillers, 3);
+  assert.equal(result.fillers, 2);
 });
 test('counts only adjacent repeated tokens', () => {
   const result = analyzeTranscript('I I think we can can start.', 20);
