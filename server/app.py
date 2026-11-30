@@ -39,7 +39,7 @@ async def coach(body: CoachRequest):
     transcript = body.transcript.strip()
     if not transcript:
         raise HTTPException(status_code=422, detail="Transcript cannot be blank.")
-    metrics = {k: body.metrics.get(k) for k in ("words", "possible_fillers", "repeats", "estimated_wpm") if k in body.metrics}
+    metrics = {k: body.metrics.get(k) for k in ("words", "fillers", "repeats", "pace") if k in body.metrics}
     system = (
         "You are a kind speaking-practice coach. Give supportive, specific feedback in plain language. "
         "Never diagnose, infer a disorder, label a stutter, judge an accent, or claim clinical expertise. "
