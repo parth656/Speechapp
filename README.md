@@ -1,28 +1,29 @@
 # SpeakEasy India
 
-A lightweight, browser-based speaking-practice companion for Indian English and Hindi speakers. It offers everyday conversation, interview, clear-reading and free-speaking prompts, browser speech recognition where supported, typed fallback, transcript-based practice notes and local session history.
+A guided, browser-based voice-first speaking practice companion designed for Indian English and Hindi speakers. It supports everyday conversations, interview preparation, clear-reading prompts and free talk.
+
+## What makes this version more complete
+
+- **Guided practice flow:** choose a mode, hear a prompt, speak or type, then review.
+- **Voice interaction:** browser speech recognition where supported, plus spoken prompt playback and spoken encouragement.
+- **Language choices:** English (India), Hindi and English (US). Hinglish is best-effort and depends on browser recognition.
+- **Flexible session goals:** 30 seconds, 1 minute or 2 minutes with live progress.
+- **Editable transcript:** correct recognition errors or use typed practice.
+- **Personal reflection:** optional self-rated confidence, clearly separated from automated analysis.
+- **Actionable practice notes:** possible fillers, immediate repeated words, estimated pace, sentence count and suggestions for the next attempt.
+- **Noise troubleshooting:** practical microphone/environment tips and helpful error messages.
+- **Progress dashboard:** saved sessions, minutes, words and practice days; export progress as JSON.
+- **Privacy-conscious prototype:** app audio is not stored by this code; session metrics stay in browser local storage.
 
 ## Run locally
 
-No build step, backend, API key or package install is required. Open `index.html` in a modern browser. For microphone access, use HTTPS or `http://localhost` (for example `python3 -m http.server 8000`) and open `http://localhost:8000`.
+No build step, backend, API key or package install is required. Serve the folder over localhost for microphone permissions:
 
-## Features
+```bash
+python3 -m http.server 8000
+```
 
-- English (India), Hindi and English (US) recognition options; Hinglish is best-effort, not guaranteed.
-- Browser speech-to-text with typed-answer fallback.
-- Prompt modes for everyday chat, interviews, clear reading and free talk.
-- Heuristic feedback for word count, possible filler words, adjacent repeated words and estimated pace.
-- Optional spoken reminder using browser text-to-speech.
-- Session history stored in browser `localStorage`; no app backend.
-- Responsive layout and automated Node/Python tests.
-
-## Privacy and limitations
-
-The app does not save microphone audio or send it to a custom backend. Browser speech recognition may process audio through the browser's configured recognition provider; check its privacy terms and obtain consent before a public demo. Local practice history remains in this browser until cleared.
-
-Feedback is a small set of text heuristics, not a trained AI model. It does not measure confidence, detect stuttering, score phoneme-level pronunciation, or diagnose a speech condition. The filler-word and repeated-word counters can be wrong. Speaking pace is estimated from the recording timer and recognised/typed text and is not a clinical metric. Speech recognition quality depends on browser, device, language and environment.
-
-SpeakEasy is not a medical, diagnostic or speech-therapy tool. For persistent speech concerns, consult a qualified speech-language professional.
+Open http://localhost:8000. For the hosted version, use HTTPS.
 
 ## Tests
 
@@ -31,8 +32,16 @@ npm run check
 npm test
 ```
 
-The automated tests cover the pure text-analysis logic and static page wiring. They do not simulate a physical microphone, guarantee browser speech recognition, or validate Hindi/Hinglish transcription accuracy. See [TESTING.md](TESTING.md) for the manual device checklist.
+The tests cover transcript-analysis logic and static UI wiring. They do not simulate a real microphone or guarantee speech-recognition accuracy on every browser/device.
 
-## Deploy on GitHub Pages
+## Privacy and limitations
 
-In this repository, open **Settings → Pages** and select **GitHub Actions** as the source. The `pages.yml` workflow runs tests before publishing the site.
+The app does not save raw microphone audio or send it to a custom backend. However, browser speech recognition may transmit audio to the browser's configured recognition provider; check that provider's privacy terms and get consent before public demonstrations. Local session history is stored in this browser and can be cleared or exported.
+
+Feedback is transparent heuristic text analysis, not a trained AI model. It does not detect stuttering, diagnose a speech condition, judge accents, measure confidence automatically or score phoneme-level pronunciation. Confidence is self-reported by the user. Pace is an estimate and can be misleading, especially for typed answers. Hindi/Hinglish transcription varies by browser and environment.
+
+SpeakEasy is not a medical, diagnostic or speech-therapy tool. For persistent speech concerns, consult a qualified speech-language professional.
+
+## Deployment
+
+The GitHub Pages workflow runs automated checks before publishing. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository if Pages is not yet enabled.
