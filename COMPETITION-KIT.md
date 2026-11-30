@@ -36,17 +36,14 @@ flowchart TD
   F --> U
 ```
 
-## Demo script (3–4 minutes)
-1. Open the HTTPS app on the actual target Android phone. State the browser and device.
-2. Select Everyday mode, English (India), and a 30-second goal.
-3. Play the prompt, grant microphone permission, and answer naturally.
-4. Finish, inspect and correct the transcript, then review the session.
-5. Point out possible fillers/repeats are transcript estimates, not a stutter or accent score.
-6. Show the personalised next exercise and explain which prior pattern selected it.
-7. Switch to Hindi and demonstrate a short response. Report recognition quality honestly.
-8. Demonstrate typed fallback with microphone permission denied or unavailable.
-9. Show local progress, export JSON and clear history.
-10. If the optional AI backend is deployed, press the AI coach action and distinguish generated suggestions from local adaptive suggestions. If not deployed, do not pretend it is live.
+## Demo script (maximum 3 minutes)
+- **0:00–0:15 — Intro:** Open the live HTTPS app on the actual phone. State the device/browser and the problem it addresses.
+- **0:15–0:40 — Setup:** Select Everyday mode, English (India), and a 30-second goal. Play the prompt.
+- **0:40–1:20 — Voice practice:** Record a short natural answer, finish, and show the editable transcript.
+- **1:20–1:50 — Review:** Review possible fillers/repeats and pace estimates. Explicitly say these are transcript heuristics, not a stutter, accent or clinical score.
+- **1:50–2:20 — Adaptive loop:** Show the personalised next exercise and explain how the previous session pattern influenced it.
+- **2:20–2:40 — Inclusion/fallback:** Briefly show Hindi language selection and typed fallback. Do not claim recognition accuracy you have not measured.
+- **2:40–3:00 — Close:** Show local progress/export and state the privacy boundary and current limitations. Mention the optional AI coach only if it is deployed and tested; otherwise say the core coach is rule-based.
 
 ## What to say about AI
 The built-in coach is deterministic and explainable, not a trained AI model. The optional FastAPI endpoint can call a configured Hugging Face model using a server-side token. Until the endpoint is deployed, configured and tested on the demo device, describe AI integration as optional/in progress, not a live product capability.
