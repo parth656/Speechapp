@@ -178,7 +178,8 @@
   $("read-prompt").addEventListener("click", () => speak($("prompt-text").textContent));
   $("mic").addEventListener("click", startRecording);
   $("finish").addEventListener("click", () => stopRecording(true));
-  $("review").addEventListener("click", review);\n  $("ask-ai-coach").addEventListener("click", requestAiCoach);
+  $("review").addEventListener("click", review);
+  $("ask-ai-coach").addEventListener("click", requestAiCoach);
   $("listen-tip").addEventListener("click", () => speak("Pauses are okay. Your accent is part of your identity. Focus on expressing one thought at a time."));
   $("noise-help").addEventListener("click", () => {
     $("noise-tips").hidden = !$("noise-tips").hidden;
