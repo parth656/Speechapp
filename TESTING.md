@@ -2,7 +2,7 @@
 
 ## Automated coverage
 
-- Node.js tests: English/Devanagari tokenization, empty input, English and Hindi filler patterns, adjacent repeats, pace boundaries, sentence metrics and actionable suggestions.
+- Node.js tests: English/Devanagari tokenization, empty input, English and Hindi filler patterns, adjacent repeats, pace boundaries, sentence metrics, actionable suggestions and adaptive-plan prioritisation.
 - Python static validation: duplicate IDs, local asset references, required controls, speech-recognition and typed fallback hooks, progress export, responsive CSS and reduced-motion support.
 - GitHub Actions runs JavaScript syntax checks and both automated test suites on pushes and pull requests. Deployment is gated by the same checks.
 
