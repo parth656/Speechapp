@@ -4,37 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14243a">
-  <meta name="description" content="A private, voice-first speaking practice companion for Indian English and Hindi speakers.">
+  <meta name="description" content="A voice-first speaking practice companion for Indian English and Hindi speakers, with guided prompts and private progress tracking.">
   <title>SpeakEasy India — Practice without pressure</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span> SpeakEasy <span class="india">India</span></a><span class="privacy">● Stored on this device</span></header>
-    <section class="hero"><div><p class="eyebrow">YOUR EVERYDAY SPEAKING SPACE</p><h1>Make room for<br><em>your voice.</em></h1><p class="sub">Practice conversations, interviews and clear speaking — at your pace, in your language.</p></div><div class="orb" aria-hidden="true">♫</div></section>
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span> SpeakEasy <span class="india">India</span></a><span class="privacy">● Progress stored on this device</span></header>
+    <section class="hero"><div><p class="eyebrow">YOUR EVERYDAY SPEAKING SPACE</p><h1>Make room for<br><em>your voice.</em></h1><p class="sub">A guided voice-first practice space for conversations, interviews and clear speaking — in your language, at your pace.</p></div><div class="orb" aria-hidden="true">♫</div></section>
     <section class="layout">
       <div class="panel practice">
-        <div class="panel-head"><div><p class="eyebrow">STEP 1</p><h2>Choose a practice</h2></div><span class="status" id="app-status">READY</span></div>
+        <div class="panel-head"><div><p class="eyebrow">STEP 1</p><h2>Choose a practice path</h2></div><span class="status">READY</span></div>
         <div class="modes" role="group" aria-label="Practice type">
           <button class="mode active" data-mode="daily"><b>☀ Everyday</b><small>Daily conversations</small></button>
           <button class="mode" data-mode="interview"><b>▤ Interview</b><small>Work and interviews</small></button>
-          <button class="mode" data-mode="clarity"><b>〰 Clear speech</b><small>Short reading prompts</small></button>
+          <button class="mode" data-mode="clarity"><b>〰 Clear speech</b><small>Reading and pacing</small></button>
           <button class="mode" data-mode="free"><b>✧ Free talk</b><small>Speak your mind</small></button>
         </div>
-        <div class="prompt"><div class="prompt-head"><p class="eyebrow">STEP 2 · YOUR PROMPT</p><button id="next-prompt" class="text-btn">↻ New prompt</button></div><p id="prompt-text" class="prompt-text">Tell me about one small thing that made you happy recently.</p><p class="hint">Try 30–60 seconds. You can pause, restart or type instead.</p></div>
-        <div class="language-row"><label for="language">Speaking language</label><select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select><span class="hint">Hinglish recognition is best-effort.</span></div>
-        <div class="record-row"><button id="mic" class="mic" aria-label="Start recording">🎙</button><div class="record-copy"><b id="record-title">Tap the microphone to begin</b><p id="record-help">Your browser may ask for microphone permission.</p><span id="timer">00:00</span></div><button id="finish" class="secondary" disabled>Finish</button></div>
-        <p id="notice" class="notice" role="status">Use a quiet place if possible. You can type your response if voice input is unavailable.</p>
-        <div class="transcript-head"><b>Your response</b><span id="transcript-state">Waiting</span></div>
+        <div class="prompt"><div class="prompt-head"><div><p class="eyebrow">STEP 2 · YOUR PROMPT</p><span id="prompt-number" class="hint">PROMPT 1 OF 3</span></div><div><button id="read-prompt" class="text-btn">▶ Hear prompt</button><button id="next-prompt" class="text-btn">↻ New prompt</button></div></div><p id="prompt-text" class="prompt-text">Tell me about one small thing that made you happy recently.</p><p class="hint">Try 30–60 seconds. Listen to the prompt, then answer naturally.</p></div>
+        <div class="language-row"><label for="language">Speaking language</label><select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select><label for="goal">Session goal</label><select id="goal"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></div>
+        <p id="language-note" class="hint language-note">Hinglish recognition depends on the browser's speech service and may vary.</p>
+        <div class="record-row"><button id="mic" class="mic" aria-label="Start recording">🎙</button><div class="record-copy"><b id="record-title">Tap the microphone to begin</b><p id="record-help">Your browser may ask for microphone permission.</p><span id="timer">00:00</span> <span id="goal-progress" class="goal-progress">0% of 60s goal</span></div><button id="finish" class="secondary" disabled>Finish</button></div>
+        <p id="notice" class="notice" role="status">Tip: use a quiet room and keep the microphone at a comfortable distance. Typed practice is always available.</p>
+        <div class="transcript-head"><b>STEP 3 · Your response</b><span id="transcript-state">Waiting</span></div>
         <div id="transcript" class="transcript" aria-live="polite">Your recognised words will appear here.</div>
-        <label class="sr-only" for="typed-answer">Type your response</label><textarea id="typed-answer" rows="3" placeholder="Or type your response here…"></textarea>
-        <div class="actions"><span class="hint">No audio recording is saved by this app.</span><button id="review" class="primary">Review my practice →</button></div>
-        <section id="feedback" class="feedback" hidden aria-live="polite"><p class="eyebrow">YOUR PRACTICE NOTES</p><h3 id="feedback-title">A little progress, every time.</h3><p id="feedback-text"></p><div class="metrics"><span><b id="word-count">0</b><small>Words</small></span><span><b id="filler-count">0</b><small>Possible fillers</small></span><span><b id="repeat-count">0</b><small>Immediate repeats</small></span><span><b id="pace">—</b><small>Est. words/min</small></span></div></section>
+        <label class="sr-only" for="typed-answer">Edit or type your response</label><textarea id="typed-answer" rows="3" placeholder="Or type / correct your response here…"></textarea>
+        <div class="reflection-row"><label for="confidence">How confident did you feel?</label><select id="confidence"><option value="1">1 — Not confident</option><option value="2">2 — A little</option><option value="3" selected>3 — Okay</option><option value="4">4 — Confident</option><option value="5">5 — Very confident</option></select></div>
+        <div class="actions"><span class="hint">No app audio recording is saved.</span><button id="review" class="primary">Review my practice →</button></div>
+        <section id="feedback" class="feedback" hidden aria-live="polite"><p class="eyebrow">YOUR PRACTICE NOTES</p><h3 id="feedback-title">Your practice reflection</h3><p id="feedback-text"></p><div class="metrics"><span><b id="word-count">0</b><small>Words</small></span><span><b id="filler-count">0</b><small>Possible fillers</small></span><span><b id="repeat-count">0</b><small>Immediate repeats</small></span><span><b id="pace">—</b><small>Est. words/min</small></span><span><b id="sentence-count">0</b><small>Sentences</small></span></div><p id="confidence-result" class="confidence-result"></p><b class="next-title">Try next time</b><ul id="next-steps" class="next-steps"></ul></section>
       </div>
       <aside class="side">
-        <div class="panel coach"><p class="eyebrow">A FRIENDLY REMINDER</p><h2>Progress, not perfection.</h2><p>Pauses are okay. Your accent is not a problem to fix. Focus on expressing one thought at a time.</p><button id="listen-tip" class="text-btn">▶ Listen to reminder</button></div>
-        <div class="panel history"><div class="panel-head"><h2>Your progress</h2><button id="clear-history" class="text-btn">Clear</button></div><div class="stats"><span><b id="sessions">0</b><small>Sessions</small></span><span><b id="minutes">0</b><small>Minutes</small></span><span><b id="total-words">0</b><small>Words</small></span></div><ol id="history-list" class="history-list"><li>No sessions yet. Your first one can be short.</li></ol></div>
-        <p class="disclaimer">SpeakEasy is a practice companion, not a medical, diagnostic or speech-therapy tool. Feedback is heuristic and may be inaccurate. For persistent speech concerns, consult a qualified speech-language professional.</p>
+        <div class="panel coach"><p class="eyebrow">A FRIENDLY REMINDER</p><h2>Progress, not perfection.</h2><p>Pauses are okay. Your accent is part of your identity. Focus on expressing one thought at a time.</p><button id="listen-tip" class="text-btn">▶ Listen to reminder</button></div>
+        <div class="panel coach noise"><p class="eyebrow">VOICE INPUT HELP</p><h2>Make listening easier</h2><p>Speech recognition quality changes with your device, browser and surroundings.</p><button id="noise-help" class="text-btn" aria-expanded="false">Show recording tips ↓</button><ul id="noise-tips" class="noise-tips" hidden><li>Move away from fans, traffic and loud music.</li><li>Keep the phone microphone unobstructed.</li><li>Speak at a natural volume; do not shout.</li><li>Choose the closest language option before recording.</li><li>If recognition struggles, edit the transcript or type instead.</li></ul></div>
+        <div class="panel history"><div class="panel-head"><h2>Your progress</h2><button id="clear-history" class="text-btn">Clear</button></div><div class="stats"><span><b id="sessions">0</b><small>Sessions</small></span><span><b id="minutes">0</b><small>Minutes</small></span><span><b id="total-words">0</b><small>Words</small></span><span><b id="practice-days">0</b><small>Practice days</small></span></div><ol id="history-list" class="history-list"><li>No sessions yet. Your first one can be short.</li></ol><button id="export-history" class="secondary export-btn">Export my progress (JSON)</button></div>
+        <p class="disclaimer">SpeakEasy is a practice companion, not a medical, diagnostic or speech-therapy tool. Feedback is heuristic, not AI pronunciation scoring. It does not detect stuttering or judge accents. Browser speech recognition may send audio to its configured provider; check that provider's privacy terms.</p>
       </aside>
     </section>
     <footer>Made for every voice in India · Practice kindly, at your own pace.</footer>
